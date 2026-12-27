@@ -58,6 +58,24 @@ Endpoints then available at `http://127.0.0.1:8080`:
 | `/session`, `/session/{sid}/...` | REST API (see below) |
 | `/docs` | Oxygen-generated API documentation |
 
+## Docker
+
+A Dockerfile is provided to run DiffFusionServer as a containerised REST API
+service. See [docker/README.md](docker/README.md) for full build and run
+instructions.
+
+```bash
+# Build the image (from the repository root)
+docker build -t diff-fusion-server -f docker/Dockerfile .
+
+# Run the container
+docker run -p 8080:8080 diff-fusion-server
+```
+
+The REST API is then available at `http://localhost:8080`. The container
+accepts `HOST` and `PORT` environment variables to override the bind address
+and listen port.
+
 ## Core Concepts
 
 ### Sessions and aliases
