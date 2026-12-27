@@ -1,0 +1,13 @@
+# Docker build context exclusions for DiffFusionServer.jl
+.git
+.github
+.vscode
+.gitignore
+docs/
+test/
+docker/
+!docker/Dockerfile
+!docker/start_server.jl
+*.md
+!README.md
+Manifest.toml.bak
