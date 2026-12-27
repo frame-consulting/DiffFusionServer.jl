@@ -1,0 +1,86 @@
+{
+    "sim/G3" :{
+        "typename": "DiffFusion.Simulation",
+        "constructor": "simple_simulation",
+        "model": "{md/G3}",
+        "ch": "{ch/STD}",
+        "times": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0,
+            1.25,
+            1.5,
+            1.75,
+            2.0
+        ],
+        "n_paths": 1024,
+        "kwargs": {
+            "with_progress_bar": "{true}",
+            "brownian_increments": "{SobolBrownianIncrements}"
+        }
+    },
+    "path/G3" : {
+        "typename": "DiffFusion.Path",
+        "constructor": "path",
+        "sim": "{sim/G3}",
+        "ts": [
+            "{yc/USD:SOFR}",
+            "{yc/USD:LIB3M}",
+            "{yc/EUR:ESTR}",
+            "{yc/EUR:XCCY}",
+            "{yc/EUR:EURIBOR6M}",
+            "{yc/GBP:SONIA}",
+            "{yc/GBP:XCCY}",
+            "{pa/USD:SOFR}",
+            "{pa/USD:LIB3M}",
+            "{pa/EUR:ESTR}",
+            "{pa/EUR:EURIBOR6M}",
+            "{pa/GBP:SONIA}",
+            "{pa/EUR-USD}",
+            "{pa/GBP-USD}",
+            "{pa/EUHICP}",
+            "{pa/NIK-FUT}"
+        ],
+        "ctx": "{ct/STD}",
+        "ip": "{LinearPathInterpolation}"
+    },
+    "swap/EUR6M-USD3M-jIKbhm" : [
+        "{EUR6M-USD3M-jIKbhm-1}",
+        "{EUR6M-USD3M-jIKbhm-2}"
+    ],
+    "cube/EUR6M-USD3M-jIKbhm" : {
+        "typename": "DiffFusion.ScenarioCube",
+        "constructor": "scenarios",
+        "legs": "{swap/EUR6M-USD3M-jIKbhm}",
+        "times": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0,
+            1.25,
+            1.5,
+            1.75,
+            2.0
+        ],
+        "path": "{path/G3}",
+        "discount_curve_key": "nothing"
+    },
+    "cube/EUR6M-USD3M-jIKbhm/EE" : {
+        "typename": "DiffFusion.ScenarioCube",
+        "constructor": "expected_exposure",
+        "scens": "{cube/EUR6M-USD3M-jIKbhm}",
+        "gross_leg": "{false}",
+        "average_paths": "{true}",
+        "aggregate_legs": "{true}"
+    },
+    "cube/EUR6M-USD3M-jIKbhm/MV" : {
+        "typename": "DiffFusion.ScenarioCube",
+        "constructor": "aggregate",
+        "scens": "{cube/EUR6M-USD3M-jIKbhm}",
+        "average_paths": "{true}",
+        "aggregate_legs": "{true}"
+    }
+}
